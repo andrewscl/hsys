@@ -6,7 +6,7 @@ import org.springframework.stereotype.Component;
 import cl.hsys.users.user.adapter.in.web.dto.UserRegisteredEvent;
 import cl.hsys.users.user.adapter.in.web.mapper.UserWebMapper;
 import cl.hsys.users.user.application.command.CreateUserCommand;
-import cl.hsys.users.user.application.port.in.CreateUserCase;
+import cl.hsys.users.user.application.port.in.UserCommandCase;
 import lombok.RequiredArgsConstructor;
 
 @Component
@@ -14,7 +14,7 @@ import lombok.RequiredArgsConstructor;
 public class UserEventConsumer {
 
     private final UserWebMapper userWebMapper;
-    private final CreateUserCase createUserCase;
+    private final UserCommandCase createUserCase;
 
     @RabbitListener(queues = "users.registration.queue")
     public void handleUserCreated(UserRegisteredEvent event) {

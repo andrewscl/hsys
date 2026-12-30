@@ -1,6 +1,5 @@
 package cl.hsys.auth.auth.adapter.in.web;
 
-import java.util.List;
 import java.util.UUID;
 
 import org.springframework.data.domain.Page;
@@ -13,6 +12,8 @@ import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
+import cl.hsys.auth.auth.adapter.in.web.dto.UserClientAccessResponse;
+import cl.hsys.auth.auth.adapter.in.web.mapper.UserClientAccessWebMapper;
 import cl.hsys.auth.auth.application.port.in.UserClientAccessQueryCase;
 import cl.hsys.auth.auth.domain.UserClientAccess;
 import lombok.RequiredArgsConstructor;
@@ -20,16 +21,22 @@ import lombok.RequiredArgsConstructor;
 @RestController
 @RequestMapping("/api/v1/admin/user-access")
 @RequiredArgsConstructor
-public class UserClientAccessQueryController {
+public class UserClientAccessController {
 
     private final UserClientAccessQueryCase queryCase;
+    private final UserClientAccessWebMapper webMapper;
 
     //Listar todos (Vista principal de admin)
     @GetMapping
-    public ResponseEntity<List<UserClientAccess>> findAll (
+    public ResponseEntity<Page<UserClientAccessResponse>> findAll (
             @PageableDefault(size = 10, sort = "clientName") Pageable pageable) {
+
         Page<UserClientAccess> page = queryCase.findAllUserClientAccess(pageable);
-        return ResponseEntity.ok(page.getContent());
+
+        Page<UserClientAccessResponse> responsePage =
+                                                page.map(webMapper::toResponse);
+
+        return ResponseEntity.ok(responsePage);
     }
 
     //Listar todos los registros de un usuario (para ver el perfil del usuario)

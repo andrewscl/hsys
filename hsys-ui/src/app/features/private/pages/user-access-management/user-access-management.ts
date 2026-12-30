@@ -1,7 +1,7 @@
 import { Component, inject, OnInit } from '@angular/core';
 import { UserAccessService } from '../../../../core/services/user-access-service';
 import { UserClientAccess } from '../../../../core/models/user-client-access-model';
-import { UserAccessTableComponent } from '../../components/user-access-table/user-access-table';
+import { UserAccessTableComponent } from '../../../../shared/components/tables/user-access-table/user-access-table';
 import { Observable } from 'rxjs';
 import { AsyncPipe } from '@angular/common';
 

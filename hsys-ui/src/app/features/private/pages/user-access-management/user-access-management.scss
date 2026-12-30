@@ -1,0 +1,13 @@
+@use 'abstracts/variables' as *;
+
+.page-header {
+  margin-bottom: $space-lg; // Espacio antes de la tabla
+
+  .page-title {
+    font-size: $fs-xl; // Bajamos a 24px para que no sea "muy grande"
+    font-weight: $font-bold;
+    color: $color-slate-800; // El Blue-Gray oscuro que buscabas
+    letter-spacing: -0.025em;
+    margin: 0;
+  }
+}

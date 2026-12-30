@@ -8,32 +8,45 @@ spring:
   cloud:
     gateway:
       routes:
-        # Ruta para el servicio de autenticación (publica)
+        # Publica: registro e inicio de sesión
         - id: auth-service
           uri: http://hsys-auth:8082
           predicates:
             - Path=/api/auth/**
 
-        # Ruta para el servicio de administración (privada)
+        # Administración HSys
+        - id: clients-admin
+          uri: http://hsys-clients:8084
+          predicates:
+            - Path=/api/v1/admin/clients/**
+          filters:
+            - name: AuthenticationFilter
+              args:
+                requiredRole: ROLE_ADMIN
+
+        - id: users-service
+          uri: http://hsys-users:8083
+          predicates:
+            - Path=/api/v1/admin/users/**
+          filters:
+            - name: AuthenticationFilter
+              args:
+                requiredRole: ROLE_ADMIN
+
         - id: auth-admin
           uri: http://hsys-auth:8082
           predicates:
             - Path=/api/v1/admin/**
           filters:
-           - name: AuthenticationFilter
+            - name: AuthenticationFilter
+              args:
+                requiredRole: ROLE_ADMIN
 
-        # Rutas protegidas
-        - id: users-service
-          uri: http://hsys-users:8083
-          predicates:
-            - Path=/api/users/**
-          filters:
-           - name: AuthenticationFilter
-
+        # Acceso con sesión iniciada
         - id: clients-service
           uri: http://hsys-clients:8084
           predicates:
-            - Path=/api/clients/**
+            - Path=/api/v1/clients/**
           filters:
            - name: AuthenticationFilter
 

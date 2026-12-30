@@ -9,9 +9,6 @@ RUN mvn -q -DskipTests package
 FROM eclipse-temurin:21-jre
 WORKDIR /app
 
-# INSTALAR CURL (Para que funcione el healthcheck del docker-compose)
-RUN apt-get update && apt-get install -y curl && rm -rf /var/lib/apt/lists/*
-
 COPY --from=build /app/target/*.jar app.jar
 EXPOSE 8085
 ENTRYPOINT ["java","-jar","app.jar"]

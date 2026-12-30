@@ -10,7 +10,6 @@
   background-position: center;
   position: relative;
   overflow: hidden;
-  
   .auth-header {
     padding: 1rem;
     height: auto;
@@ -18,13 +17,11 @@
     align-items: flex-end;
     justify-content: center;
     z-index: 10;
-
     .auth-logo {
       max-height: $topbar-height;
       width: auto;
       cursor: pointer;
       transition: transform 0.3s ease;
-
       &:hover {
         transform: scale(1.05);
       }
@@ -39,8 +36,4 @@
     padding: 0;
     z-index: 10; // Por encima del brillo de fondo
   }
-
 }
-
-
-

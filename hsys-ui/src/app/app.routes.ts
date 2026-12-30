@@ -29,11 +29,21 @@ export const routes: Routes = [
             { path: 'dashboard',
                 loadComponent: () => import
                     ('./features/private/pages/private-dashboard/private-dashboard')
-                    .then(m => m. PrivateDashboardComponent) },
+                    .then(m => m. PrivateDashboardComponent), 
+                data: { breadcrumb: 'Dashboard de Administración' }
+            },
+            { path: 'user',
+                loadComponent: () => import
+                    ('./features/private/pages/user-management/user-management')
+                    .then(m => m. UserManagementComponent),
+                data: { breadcrumb: 'Gestión de Usuarios' }
+            },
             { path: 'user-access',
                 loadComponent: () => import
                     ('./features/private/pages/user-access-management/user-access-management')
-                    .then(m => m. UserAccessManagementComponent) }
+                    .then(m => m. UserAccessManagementComponent),
+                data: { breadcrumb: 'Gestión de Accesos' }
+            },
         ]
     },
 

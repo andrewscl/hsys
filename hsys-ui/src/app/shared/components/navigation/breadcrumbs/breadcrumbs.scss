@@ -1,0 +1,8 @@
+@use 'abstracts/variables' as *;
+
+:host {
+  display: block;
+  margin-top: $space-sm; 
+  margin-bottom: $space-md; // Espacio hacia el título "Gestión de Accesos"
+  padding-left: $space-lg; // Alineado con el padding de tu tabla
+}

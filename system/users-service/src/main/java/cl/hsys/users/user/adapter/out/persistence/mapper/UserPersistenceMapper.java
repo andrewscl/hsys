@@ -1,11 +1,14 @@
 package cl.hsys.users.user.adapter.out.persistence.mapper;
 
+import org.springframework.stereotype.Component;
+
 import cl.hsys.users.user.adapter.out.persistence.entity.JpaUser;
 import cl.hsys.users.user.domain.model.User;
 
+@Component
 public final class UserPersistenceMapper {
     
-    public static User toDomain (JpaUser jpaUser) {
+    public User toDomain (JpaUser jpaUser) {
         if (jpaUser == null) {
             return null;
         }
@@ -22,7 +25,7 @@ public final class UserPersistenceMapper {
         );
     }
 
-    public static JpaUser toEntity (User user){
+    public JpaUser toEntity (User user){
         if (user == null) {
             return null;
         }
@@ -36,5 +39,4 @@ public final class UserPersistenceMapper {
             .updatedBy(user.username())
             .build();
     }
-
 }

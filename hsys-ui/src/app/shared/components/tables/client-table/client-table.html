@@ -1,0 +1,28 @@
+<div class="hsys-table-container">
+  <table class="hsys-table">
+    <thead>
+      <tr>
+        <th>Razón Social</th>
+        <th>RUT (Tax ID)</th>
+        <th>Email de Contacto</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (client of dataSource; track client.id) {
+        <tr>
+          <td class="user-name">{{ client.name }}</td>
+          <td>{{ client.taxId }}</td>
+          <td>{{ client.contactEmail }}</td>
+          <td>{{ client.contactPhone }}</td>
+          <td>
+            <span class="role-badge" [class.active]="client.active">
+              {{ client.active ? 'Operativo' : 'Suspendido' }}
+            </span>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

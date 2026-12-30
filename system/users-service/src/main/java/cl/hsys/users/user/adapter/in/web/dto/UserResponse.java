@@ -10,5 +10,7 @@ public record UserResponse (
     String phone,
     Boolean active,
     Instant createdAt,
-    Instant updatedAt
+    String createdBy,
+    Instant updatedAt,
+    String updatedBy
 ){}

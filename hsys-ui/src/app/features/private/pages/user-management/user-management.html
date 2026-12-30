@@ -1,0 +1,10 @@
+<div class="page-header">
+  <h1 class="page-title">Gestión de Usuarios</h1>
+
+  @if (userList$! | async; as list) {
+    <app-user-table [dataSource]="list"></app-user-table>
+  } @else {
+    <p>Cargando registros desde el servidor</p>
+  }
+
+</div>

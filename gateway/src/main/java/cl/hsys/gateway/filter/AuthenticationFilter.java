@@ -18,32 +18,25 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
 
     private final JwtUtils jwtUtils;
 
-    public static final List<String> EXCLUDED_PATHS = List.of(
-        "/api/auth/register",
-        "/api/auth/login",
-        "/actuator"
-    );
-
     public AuthenticationFilter(JwtUtils jwtUtils) {
         super(Config.class);
         this.jwtUtils = jwtUtils;
     }
 
-    public static class Config {}
+    public static class Config {
+        private String requiredRole;
+
+        public String getRequiredRole() { return requiredRole; }
+        public void setRequiredRole (String requiredRole) {
+            this.requiredRole = requiredRole;
+        }
+    }
 
     @Override
     public GatewayFilter apply(Config config) {
         return (exchange, chain) -> {
 
             ServerHttpRequest request = exchange.getRequest();
-            String path = request.getURI().getPath();
-
-            // Logica de la lista de exclusion
-            boolean isExcluded = EXCLUDED_PATHS.stream().anyMatch(path::contains);
-
-            if(isExcluded) {
-                return chain.filter(exchange);
-            }
 
             // 1. validar presencia del token
             if(!request.getHeaders().containsKey(HttpHeaders.AUTHORIZATION)) {
@@ -62,8 +55,22 @@ public class AuthenticationFilter extends AbstractGatewayFilterFactory<Authentic
                 return onError(exchange, HttpStatus.UNAUTHORIZED);
             }
 
-            // 3. Extraer info y pasarla a los microserviciospor headers
+            // 3. Extraer info y pasarla a los microservicios por headers
             var claims = jwtUtils.getClaims(token);
+
+            // El refresh token no trae empresas: no sirve para entrar
+            if (claims.get("clientIds") == null) {
+                return onError(exchange, HttpStatus.UNAUTHORIZED);
+            }
+
+            // Si la ruta exige un rol, comprobarlo.
+            String requiredRole = config.getRequiredRole();
+            if (requiredRole != null) {
+                String roles = claims.get("roles", String.class);
+                if (roles == null || !List.of(roles.split(",")).contains(requiredRole)) {
+                    return onError(exchange, HttpStatus.FORBIDDEN);
+                }
+            }
 
             // 4. Inyectar el usuario y sus empresas (multi-tenant)
             ServerHttpRequest modifiedRequest = request.mutate()

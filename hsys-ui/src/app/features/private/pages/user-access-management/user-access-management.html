@@ -1,5 +1,5 @@
-<div class="management-page">
-  <h1>Gestión de Accesos</h1>
+<div class="page-header">
+  <h1 class="page-title">Gestión de Accesos</h1>
 
   @if (accessList$ | async; as list) {
     <app-user-access-table [dataSource]="list"></app-user-access-table>

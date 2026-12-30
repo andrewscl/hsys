@@ -1,0 +1,26 @@
+<div class="hsys-table-container">
+  <table class="hsys-table">
+    <thead>
+      <tr>
+        <th>Usuario</th>
+        <th>Email</th>
+        <th>Teléfono</th>
+        <th>Estado</th>
+        <th class="text-center">Acciones</th>
+      </tr>
+    </thead>
+    <tbody>
+      @for (user of dataSource; track user.id) {
+        <tr>
+          <td class="user-name">{{ user.username }}</td>
+          <td>{{ user.mail }}</td>
+          <td>{{ user.phone }}</td>
+          <td>{{ user.active }}</td>
+          <td class="text-center">
+            <button class="btn-icon">Editar</button>
+          </td>
+        </tr>
+      }
+    </tbody>
+  </table>
+</div>

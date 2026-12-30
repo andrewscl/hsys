@@ -4,7 +4,7 @@ import java.util.UUID;
 
 import cl.hsys.users.user.application.command.CreateUserCommand;
 
-public interface CreateUserCase {
+public interface UserCommandCase {
 
     UUID createUser (CreateUserCommand request);
 

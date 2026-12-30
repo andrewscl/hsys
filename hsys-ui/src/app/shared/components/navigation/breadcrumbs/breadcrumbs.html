@@ -1,1 +1,11 @@
-<p>breadcrumbs works!</p>
+<nav class="breadcrumb-container" aria-label="breadcrumb">
+  <ol class="hsys-breadcrumb">
+    <li class="hsys-breadcrumb-item">
+      <a routerLink="/admin/dashboard">Inicio</a>
+    </li>
+    <li class="hsys-breadcrumb-item">Administración</li>
+    <li class="hsys-breadcrumb-item active">
+      {{ currentLabel }}
+    </li>
+  </ol>
+</nav>

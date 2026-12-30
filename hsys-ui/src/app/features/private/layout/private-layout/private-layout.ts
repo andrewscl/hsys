@@ -58,5 +58,7 @@ export class PrivateLayout implements OnInit {
     this.showSidebar.update(value => !value);
   }
 
+  // Controlar la visibilidad de las notificaciones
+  protected hasNotifications = signal(false);
 
 }

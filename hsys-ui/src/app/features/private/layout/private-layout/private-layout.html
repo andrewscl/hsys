@@ -4,17 +4,23 @@
   </header>
 
   <div class="layout-body">
-    <aside class="private-sidebar" *ngIf="showSidebar()">
-      <app-private-sidebar></app-private-sidebar>
-    </aside>
+    @if (showSidebar()){
+      <aside class="private-sidebar">
+        <app-sidebar></app-sidebar>
+      </aside>
+    }
 
     <main class="private-main" [class.sidebar-collapsed]="!showSidebar()">
       <app-breadcrumbs></app-breadcrumbs>
       
-      <app-loading-spinner *ngIf="isLoading()"></app-loading-spinner>
-      
-      <app-notifications></app-notifications>
-      
+      @if (isLoading()) {
+        <app-loading-spinner></app-loading-spinner>
+      }
+
+      @if (hasNotifications()) {
+        <app-notifications></app-notifications>
+      }
+
       <router-outlet></router-outlet>
     </main>
   </div>

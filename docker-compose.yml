@@ -38,12 +38,6 @@ services:
       depends_on:
         db-system:
           condition: service_healthy
-      healthcheck:
-        test: ["CMD", "curl", "-f", "http://localhost:8082/actuator/health"]
-        interval: 10s
-        timeout: 5s
-        retries: 10
-        start_period: 40s
 
   hsys-users:
       build:
@@ -70,12 +64,6 @@ services:
       depends_on:
         db-system:
           condition: service_healthy
-      healthcheck:
-        test: ["CMD", "curl", "-f", "http://localhost:8083/actuator/health"]
-        interval: 10s
-        timeout: 5s
-        retries: 10
-        start_period: 40s
 
 # --- BUSINESS SERVICES ---
   hsys-clients:
@@ -103,12 +91,6 @@ services:
       depends_on:
         db-business:
           condition: service_healthy
-      healthcheck:
-        test: ["CMD", "curl", "-f", "http://localhost:8084/actuator/health"]
-        interval: 10s
-        timeout: 5s
-        retries: 10
-        start_period: 40s
 
   hsys-billing:
       build:
@@ -135,12 +117,6 @@ services:
       depends_on:
         db-business:
           condition: service_healthy
-      healthcheck:
-        test: ["CMD", "curl", "-f", "http://localhost:8085/actuator/health"]
-        interval: 10s
-        timeout: 5s
-        retries: 10
-        start_period: 40s
 
 # --- API GATEWAY ---
   hsys-gateway:
@@ -163,12 +139,10 @@ services:
     networks:
       - hsys-network
     depends_on:
-      hsys-auth:
-        condition: service_healthy
-      hsys-users:
-        condition: service_healthy
-      hsys-clients:
-        condition: service_healthy
+      - hsys-auth
+      - hsys-users
+      - hsys-clients
+      - hsys-billing
 
 # --- FRONTEND ---
   hsys-ui:

@@ -28,7 +28,9 @@ public class UserWebMapper {
             user.phone(),
             user.active(),
             user.createdAt(),
-            user.updatedAt()
+            user.createdBy(),
+            user.updatedAt(),
+            user.updatedBy()
         );
     }
 

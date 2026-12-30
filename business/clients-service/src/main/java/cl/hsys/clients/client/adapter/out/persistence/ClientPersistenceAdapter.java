@@ -1,5 +1,7 @@
 package cl.hsys.clients.client.adapter.out.persistence;
 
+import org.springframework.data.domain.Page;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import cl.hsys.clients.client.adapter.out.persistence.entity.JpaClient;
@@ -16,17 +18,19 @@ public class ClientPersistenceAdapter implements ClientRepositoryPort{
     private final ClientJpaRepository clientJpaRepository;
     private final ClientPersistenceMapper clientPersistenceMapper;
 
-
-    @Override
     public Client save(Client client) {
         JpaClient jpaClient = clientPersistenceMapper.toEntity(client);
         JpaClient saved = clientJpaRepository.save(jpaClient);
         return clientPersistenceMapper.toDomain(saved);
     }
 
-    @Override
     public Boolean existsByName(String name){
         return clientJpaRepository.existsByName(name);
+    }
+
+    public Page<Client> findAll(Pageable pageable){
+        return clientJpaRepository.findAll(pageable)
+                .map(clientPersistenceMapper::toDomain);
     }
 
 }
