@@ -18,7 +18,7 @@ import cl.hsys.users.user.domain.model.User;
 import lombok.RequiredArgsConstructor;
 
 @RestController
-@RequestMapping("/api/v1/users")
+@RequestMapping("/api/v1/admin/users")
 @RequiredArgsConstructor
 public class UserAdminController {
 
