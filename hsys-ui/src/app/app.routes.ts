@@ -7,6 +7,8 @@ import { Login } from './features/auth/components/login/login';
 import { Register } from './features/auth/components/register/register';
 import { PrivateLayout } from './features/private/layout/private-layout/private-layout';
 import { authGuard } from './core/guards/auth-guard';
+import { roleGuard } from './core/guards/role-guard';
+
 
 export const routes: Routes = [
 
@@ -33,16 +35,18 @@ export const routes: Routes = [
                 data: { breadcrumb: 'Dashboard de Administración' }
             },
             { path: 'user',
+                canActivate: [roleGuard],
                 loadComponent: () => import
                     ('./features/private/pages/user-management/user-management')
                     .then(m => m. UserManagementComponent),
-                data: { breadcrumb: 'Gestión de Usuarios' }
+                data: { breadcrumb: 'Gestión de Usuarios', requiredRole: 'ROLE_ADMIN' }
             },
             { path: 'user-access',
+                canActivate: [roleGuard],
                 loadComponent: () => import
                     ('./features/private/pages/user-access-management/user-access-management')
                     .then(m => m. UserAccessManagementComponent),
-                data: { breadcrumb: 'Gestión de Accesos' }
+                data: { breadcrumb: 'Gestión de Accesos', requiredRole: 'ROLE_ADMIN' }
             },
         ]
     },
